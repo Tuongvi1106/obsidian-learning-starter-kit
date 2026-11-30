@@ -6,7 +6,7 @@
 
 ## 0. Quy trình Khởi tạo Lĩnh vực Mới, Health Check MCP & Re-Benchmark (`/init`)
 
-Nếu trường `Trạng thái khởi tạo` ở Mục 2 đang là `CHƯA KHỞI TẠO (CLEAN SLATE)` hoặc khi người dùng gõ `/init`, `"kiểm tra kết nối"`, hoặc `"cập nhật roadmap theo JD mới"`, Agent **bắt buộc kích hoạt Skill `study-init`** để chạy trọn gói:
+Nếu trường `Trạng thái khởi tạo` ở Mục 2 chưa khởi tạo hoặc khi người dùng gõ `/init`, `"kiểm tra kết nối"`, hoặc `"cập nhật roadmap theo JD mới"`, Agent **bắt buộc kích hoạt Skill `study-init`** để chạy trọn gói:
 
 ### Pha 1: Kiểm tra Sức khỏe Môi trường & Kết nối NotebookLM MCP (Luôn chạy trước)
 - Chạy `python .agents/plugins/notebooklm-study/scripts/study_helper.py check-env --live` (hoặc `python3` trên macOS/Linux) để kiểm tra `uv`/`uvx`, `notebooklm-mcp-cli >= 0.16.5`, trạng thái đăng nhập (`nlm doctor`) và ngân sách ký tự `docs/notebooklm-system-prompt.md` (`≤ 8.350` ký tự).
@@ -73,19 +73,19 @@ Wiki là **tài sản tri thức tích lũy**: kiến thức được biên so�
 
 ## 2. Cấu hình Hiện tại của Vault
 
-- **Trạng thái khởi tạo:** `CHƯA KHỞI TẠO (CLEAN SLATE)` *(Gõ `/init` để thiết lập lĩnh vực học của bạn)*
+- **Trạng thái khởi tạo:** `ĐÃ KHỞI TẠO`
 - **Ngôn ngữ:** Tiếng Việt. Giữ nguyên thuật ngữ chuyên ngành quốc tế kèm giải nghĩa khi cần.
-- **Lĩnh vực (`domain`):** `[chưa-thiết-lập]`
-- **Chuẩn đầu ra (`scope_anchor`):** `[chưa-thiết-lập]` *(JD thực tế / Exam Blueprint / Syllabus / Tự suy luận — tự điền khi chạy `/init`)*
+- **Lĩnh vực (`domain`):** `Kiểm thử Phần mềm & Đảm bảo Chất lượng (QA/QC & Quality Engineering)`
+- **Chuẩn đầu ra (`scope_anchor`):** `Chế độ 3 — Kết hợp / Hybrid (JD tuyển dụng QA Fresher/Junior thực tế tại Việt Nam & APAC + Tinh chỉnh cá nhân hóa)` — Chi tiết tại [`docs/scope-benchmark.md`](./docs/scope-benchmark.md)
 - **Giai đoạn / Chuyên đề hiện tại (`track`):** `00-core-trunk`
 - **Hệ quy chiếu 3 Tầng Độ sâu:**
-  - Tầng 1 (`foundation`): `🌱 Foundation (Tư duy & Bản chất)`
-  - Tầng 2 (`practical`): `💡 Practical (Vận dụng Thực tế & Tránh sai lầm)`
-  - Tầng 3 (`expert`): `👑 Expert (Nguyên lý Chuyên sâu & Đánh đổi Chiến lược)`
-- **Hình thức Ví dụ Minh họa Bắt buộc:** `Tình huống thực tế / Case Study / Ví dụ cụ thể / Sơ đồ quy trình` (tùy chỉnh theo ngành khi `/init`).
+  - Tầng 1 (`foundation`): `🌱 Tư duy Kiểm thử & Bản chất Hệ thống (Test Basis & Mental Models)`
+  - Tầng 2 (`practical`): `💡 Thiết kế Test Case, Thực hành Automation & Quy trình CI/CD`
+  - Tầng 3 (`expert`): `👑 Test Architecture, Quality Engineering & Chiến lược Tối ưu Chất lượng`
+- **Hình thức Ví dụ Minh họa Bắt buộc:** `Test Case thực chiến, Test Script (Playwright/Selenium/Postman), Bug Report chuẩn Jira, Code Page Object Model, Sơ đồ quy trình STLC & Luồng dữ liệu`.
 - **Xác minh khi ingest:** `tự động` (mặc định).
 - **Chế độ chạy:** `liên tục tự động` (tự động chạy liền mạch `/pre-ingest` → xác minh GAP → `/ingest` → `/lint` không cần hỏi người dùng, trừ khi `BLOCKED`).
-- **Ngày hiện tại:** lấy từ hệ thống (`date`), không đoán.
+- **Ngày khởi tạo:** 2026-11-25
 
 ---
 

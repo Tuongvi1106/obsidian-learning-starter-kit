@@ -1,9 +1,18 @@
 # Template Lịch học Tuần (Đa Lĩnh Vực & Đa Nguồn)
 
-> **Cách dùng:** Skill `weekly-study-plan` tạo file `lich-hoc-tuan-X.md` (5 ngày/tuần) từ [`roadmap.md`](./roadmap.md), tuân thủ chế độ độ sâu (`🌱 CORE-TRUNK` cho giai đoạn nền tảng hoặc `🚀 TRACK-DEEP-DIVE` khi đi vào chuyên đề chuyên sâu).
+> **Cách dùng:** Skill `weekly-study-plan` tạo file `lich-hoc-tuan-X.md` (hoặc `lich-hoc-track-T-tuan-W.md`) từ [`roadmap.md`](./roadmap.md), tuân thủ chế độ độ sâu (`🌱 CORE-TRUNK` cho giai đoạn nền tảng hoặc `🚀 TRACK-DEEP-DIVE` khi đi vào chuyên đề chuyên sâu).
 > **Nguyên tắc Lesson Scope & Giới hạn Ký tự NotebookLM:**
 > - Toàn bộ **`Mode`**, **`✅ CHECKLIST HÔM NAY`** và **`🎒 DEEP-DIVE BACKLOG (Kèm Track đích)`** phải nằm trọn bên trong một block `Lesson Scope` duy nhất.
 > - **Giới hạn cứng:** Mỗi block `Lesson Scope` **BẮT BUỘC $\le 1.400$ ký tự** và [`docs/notebooklm-system-prompt.md`](./notebooklm-system-prompt.md) **BẮT BUỘC $\le 8.350$ ký tự**, để khi Antigravity tự động ghép cả hai vào **Configure Chat** (`chat_configure`) luôn nằm gọn dưới trần `10.000` ký tự của NotebookLM.
+
+---
+
+## Nguyên tắc Đóng gói Lịch học Tuần (4 Trụ cột)
+
+1. **Đơn Học phần Thuần khiết:** `1 file lịch tuần = Đúng 1 Học phần / Đầu mục duy nhất` — nghiêm cấm ghép 2–3 học phần khác lĩnh vực vào cùng một tuần.
+2. **Chuẩn Bội Số 5 Buổi:** Mọi học phần mới được chia chuẩn `5` buổi (`Ngày 1 → Ngày 5`), hoặc tự động tách thành **2 tuần (`10` buổi: Part 1 & Part 2)** nếu Đầu mục trong Track gánh nhiều `🎒 Deep-Dive Backlog` (mặc định + `[Đề xuất bổ sung]`) làm mật độ vượt 3–4 ý sâu/buổi hoặc chạm trần `1.400` ký tự `Lesson Scope`.
+3. **Ngoại lệ Đóng sổ Phần khuyết (`< 5` buổi):** Chỉ khi một học phần bị khuyết một phần do người học đã vững sẵn (`Baseline`) hoặc học dở từ lịch cũ mới lập 1 file lịch ngắn đúng số buổi còn thiếu (`< 5` buổi, vẫn thuần 1 học phần) để không bôi loãng lý thuyết, sau đó quay lại nhịp 5 buổi chuẩn.
+4. **Đi dọc theo Cụm Phụ Thuộc:** Hoàn tất các học phần `Core Trunk` trong **Cụm Phụ Thuộc Trực Tiếp** của Track mục tiêu trước, rồi đi dọc trọn vẹn 100% Track đó từ đầu đến cuối trước khi mở Track kế tiếp.
 
 ---
 
@@ -14,7 +23,7 @@
 | **Trần độ sâu** | `🌱 Foundation` + `💡 Practical` (Nắm vững bản chất & vận dụng thực tế) | Mở khóa đủ 3 tầng `🌱 Foundation → 💡 Practical → 👑 Expert` |
 | **Mục tiêu** | Hiểu đúng nguyên lý cốt lõi để áp dụng ngay vào thực tế, tránh các lỗi phổ biến | Nắm vững cơ chế chuyên sâu, phân tích đa chiều, đánh đổi chiến lược & trả nợ Backlog |
 | **Nguồn tài liệu** | **2–4 nguồn chuẩn mực nhất** (URL chính thống, YouTube, file PDF/DOCX/PPTX/Audio trong `sources/`, Google Drive hoặc Text — KHÔNG nạp tràn lan gây nhiễu) | Giáo trình chuẩn + Bài báo nghiên cứu / Chuyên khảo + Case Study phức tạp + Deep Search |
-| **Kiến thức nâng cao** | Khai báo danh sách **mặc định** trong `🎒 DEEP-DIVE BACKLOG` ngay bên trong `Lesson Scope` (giữ 100%; NotebookLM được phép đề xuất bổ sung tối đa 2–3 mục `[Đề xuất bổ sung]` từ nguồn ở `/outline` & `/export`) | Lôi các mục từ `🎒 Deep-Dive Backlog` của Core Trunk ra học gắn với bài toán thực tế |
+| **Kiến thức nâng cao** | Khai báo danh sách **mặc định** trong `🎒 DEEP-DIVE BACKLOG` ngay bên trong `Lesson Scope` (giữ 100%; NotebookLM được phép đề xuất bổ sung tối đa 2–3 mục `[Đề xuất bổ sung]` từ nguồn ở `/outline` & `/export`) | Hòa tan trực tiếp các mục từ `🎒 Deep-Dive Backlog` cùng chủ đề vào buổi học thực tế (tách `5 → 10` buổi nếu dày) |
 
 ---
 

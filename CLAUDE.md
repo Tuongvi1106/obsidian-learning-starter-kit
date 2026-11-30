@@ -27,7 +27,7 @@ Nếu trường `Trạng thái khởi tạo` ở Mục 2 chưa khởi tạo ho�
 - **Lượt 2 — Rẽ nhánh chuyên sâu + Nền tảng hiện có & Quỹ thời gian:**
   - *Nhánh Nghề nghiệp/JD:* Vị trí đích, cấp bậc hiện tại ➔ đích, thị trường mục tiêu (VN / APAC / Global Remote / Big Tech...) + nhận JD nếu chọn Chế độ 1/3.
   - *Nhánh Chứng chỉ / Học thuật / Dự án:* Tên kỳ thi/phiên bản hoặc giáo trình/sản phẩm đích, thời hạn + nhận đề cương/spec nếu chọn Chế độ 1/3.
-  - *Chung mọi nhánh:* **Nền tảng ĐÃ vững** (để rút gọn hoặc bỏ qua, không học lại từ đầu) + **Quỹ thời gian/tuần**.
+  - *Chung mọi nhánh:* **Nền tảng ĐÃ vững** (để rút gọn hoặc bỏ qua, không học lại từ đầu) + **Track / Chuyên đề ưu tiên Master đầu tiên** (khi lĩnh vực có nhiều nhánh chuyên sâu) + **Quỹ thời gian/tuần**.
 - **Lượt 3 — Nguồn tài liệu & Phong cách học (Xác nhận nhanh):**
   1. **Nguồn tài liệu học tập:** Đã có sẵn tài liệu (`sources/`, Google Drive, YouTube, URL) hay muốn Agent tuyển chọn nguồn chuẩn quốc tế/trong nước?
   2. **Tên gọi 3 tầng độ sâu (`🌱 / 💡 / 👑`) & Dạng ví dụ thực hành:** Agent đề xuất sẵn theo đúng ngôn ngữ ngành để người dùng chốt nhanh:
@@ -38,20 +38,20 @@ Nếu trường `Trạng thái khởi tạo` ở Mục 2 chưa khởi tạo ho�
      - *Ngoại ngữ/Kỹ năng:* `🌱 Quy tắc & Ngữ nghĩa Cốt lõi` ➔ `💡 Giao tiếp & Phản xạ Tình huống` ➔ `👑 Sắc thái Bản xứ & Học thuật Chuyên sâu`
 
 #### Bước 2B — Cổng duyệt Blueprint Bắt buộc (Approval Gate)
-Sau khi phân tích JD / Chuẩn đầu ra (hoặc tổng hợp giả định ở Chế độ 4), Agent **dừng lại trình bày Bản phác thảo Scope (Blueprint)** gồm: Top kỹ năng Must-have kèm trọng số (`JD %` / ưu tiên), phân tách `🌱 CORE-TRUNK` vs `🚀 TRACK-DEEP-DIVE` vs `⏭️ Đã vững / Rút gọn`, tên 3 tầng độ sâu và trọng tâm Tuần 1. **Chỉ ghi file khi người dùng gõ `"Duyệt"`** (hoặc sau khi chỉnh theo góp ý).
+Sau khi phân tích JD / Chuẩn đầu ra (hoặc tổng hợp giả định ở Chế độ 4), Agent **dừng lại trình bày Bản phác thảo Scope (Blueprint)** gồm: Top kỹ năng Must-have kèm trọng số (`JD %` / ưu tiên), phân tách `🌱 CORE-TRUNK` (chuẩn hóa mỗi học phần mới theo bội số 5 buổi, ánh xạ rõ **Cụm `Core Trunk` Phụ Thuộc Trực Tiếp** của từng Track) vs `🚀 TRACK-DEEP-DIVE` (thứ tự đi dọc dứt điểm 100% từng Track) vs `⏭️ Đã vững / Rút gọn` (gồm các học phần `< 5` buổi theo ngoại lệ Baseline), tên 3 tầng độ sâu và trọng tâm Tuần 1 (thuần 1 học phần thuộc Cụm nền Track ưu tiên #1). **Chỉ ghi file khi người dùng gõ `"Duyệt"`** (hoặc sau khi chỉnh theo góp ý).
 
 #### Bước 2C — Tự động Dựng Toàn bộ Hệ thống sau khi Người dùng Duyệt
 1. **Lưu Hồ sơ Chuẩn đầu ra có điều kiện (`docs/scope-benchmark.md`):** Nếu dùng Chế độ 1–3, lưu danh sách JD/đề cương đã quét, bảng tần suất `Must-have` vs `Nice-to-have` và phân tích khoảng trống (Gap Analysis) vào `docs/scope-benchmark.md` và liên kết ở đầu `docs/roadmap.md`. Nếu dùng Chế độ 4, chỉ ghi tóm tắt giả định phạm vi ngay đầu `docs/roadmap.md`.
 2. **Cập nhật `CLAUDE.md` (Mục 2):** Điền `Lĩnh vực`, `Mục tiêu`, `Chế độ chuẩn đầu ra`, `3 tầng độ sâu chuyên ngành`, `Phong cách ví dụ thực hành` và đổi trạng thái sang `ĐÃ KHỞI TẠO`.
-3. **Cá nhân hóa `docs/notebooklm-system-prompt.md`:** Cập nhật vai trò Mentor, tên 3 tầng độ sâu (`🌱 / 💡 / 👑`) cùng loại ví dụ minh họa cho khớp chuyên ngành, **xác minh phần từ `# SYSTEM INSTRUCTION` trở xuống luôn $\le 8.350$ ký tự** bằng `study_helper.py check-prompt`.
-4. **Thiết kế `docs/roadmap.md`:** Xây dựng lộ trình học tập toàn diện chia làm 2 giai đoạn:
-   - **Giai đoạn 1 — `🌱 CORE-TRUNK` (Nền tảng Cốt lõi):** Từ 3–6 học phần (Modules/Skills) gốc quan trọng nhất giúp nắm vững 80% bản chất và ứng dụng thực tế trong thời gian ngắn.
-   - **Giai đoạn 2 — `🚀 TRACK-DEEP-DIVE` (Các Chuyên đề Chuyên sâu Track 1 → Track N):** Các nhánh chuyên môn sâu để nâng tầm lên mức Chuyên gia (`👑 Expert`).
+3. **Cá nhân hóa `docs/notebooklm-system-prompt.md`:** Cập nhật vai trò Mentor, tên 3 tầng độ sâu (`🌱 / 💡 / 👑`) cùng loại ví dụ minh họa ở cả §1.1 lẫn khối `🧪 Minh họa Thực tế` (§1.4) cho khớp chuyên ngành, **xác minh phần từ `# SYSTEM INSTRUCTION` trở xuống luôn $\le 8.350$ ký tự** bằng `study_helper.py check-prompt`.
+4. **Thiết kế `docs/roadmap.md`:** Xây dựng lộ trình học tập toàn diện theo **Triết lý 4 Trụ cột (§12.11)**:
+   - **Giai đoạn 1 — `🌱 CORE-TRUNK` (Nền tảng Cốt lõi):** Từ 3–6 học phần (Modules/Skills) gốc giúp nắm vững 80% bản chất và ứng dụng thực tế; mỗi học phần mới chuẩn hóa theo **bội số 5 buổi** (`5` hoặc `10` buổi; ngoại lệ `< 5` buổi nếu rút gọn theo `Baseline`) và ánh xạ rõ vào Cụm Phụ Thuộc của từng Track.
+   - **Giai đoạn 2 — `🚀 TRACK-DEEP-DIVE` (Các Chuyên đề Chuyên sâu Track 1 → Track N):** Khai báo rõ **Cụm `Core Trunk` Phụ Thuộc Trực Tiếp** trước mỗi Track; mỗi Đầu mục chuẩn hóa 5 buổi (tự động tách `2 tuần = 10 buổi` nếu gánh nhiều Backlog nặng) và thiết kế lộ trình thực thi **đi dọc 100% trọn vẹn từng Track** thay vì trộn ngang nhiều Track.
 5. **Khởi tạo Cấu trúc `wiki/` 4 Tầng:**
    - Cập nhật `wiki/00-master-hub.md` khớp với `docs/roadmap.md`.
    - Tạo `wiki/00-core-trunk/00-hub-core-trunk.md` và các thư mục học phần con kèm trang `00-index-<hoc-phan>.md` (gồm Bảng Danh mục trống + Full Lộ trình Kiến thức của học phần đó).
-6. **Tạo ngay Lịch học Tuần 1 (`docs/lich-hoc-tuan-1.md`, 5 ngày):**
-   - Thiết kế chi tiết từng buổi học của Tuần 1 theo đúng khuôn mẫu `docs/template-lich-hoc.md` (kích hoạt `weekly-study-plan`).
+6. **Tạo ngay Lịch học Tuần 1 (`docs/lich-hoc-tuan-1.md`):**
+   - Thiết kế chi tiết lịch học Tuần 1 cho **duy nhất 1 học phần đầu tiên** trong Cụm `Core Trunk` phụ thuộc của Track ưu tiên #1 (chuẩn 5 ngày, hoặc `< 5` ngày theo ngoại lệ Đóng sổ phần khuyết nếu người học đã vững sẵn từ `Baseline`) theo đúng khuôn mẫu `docs/template-lich-hoc.md` (kích hoạt `weekly-study-plan`).
    - Mỗi buổi có sẵn khối **`Lesson Scope` ($\le 1.400$ ký tự)** và danh sách **Nguồn tài liệu** (hỗ trợ đủ 4 loại: `url`/YouTube, file trong `sources/`, Google Drive, Text); chạy `study_helper.py check-week docs/lich-hoc-tuan-1.md` xác minh toàn bộ nguồn hợp lệ.
 7. **Bắt đầu học ngay trong Antigravity:** Gợi ý người dùng nhắn *"Tạo bài W1D1"* để khởi tạo notebook đầu tiên + chạy sẵn `/outline` hoàn toàn tự động qua MCP.
 
@@ -172,7 +172,7 @@ Hệ thống điều hướng tuân thủ luồng Drill-Down 4 tầng:
 
 - **Tách biệt rõ Lộ trình Kiến thức (`wiki/`) và Lịch học Thời gian (`docs/`):** Trong các trang `wiki/` (`00-master-hub.md`, `00-hub-<track>.md`, `00-index-<hoc-phan>.md`), chỉ trình bày **Full Lộ trình Kiến thức theo Chuyên đề (Curriculum Scope)** của học phần đó (bao gồm cả phần `🌱 CORE-TRUNK` và `🚀 TRACK-DEEP-DIVE`), **tuyệt đối không gắn nhãn thời gian như `Tuần X` hay `Ngày Y`**. Khái niệm `Tuần X / Ngày Y` chỉ tồn tại trong thư mục `docs/` (`docs/lich-hoc-tuan-X.md`).
 - Khi tạo hoặc sửa trang trong một học phần, **cập nhật bảng danh mục `00-index-<hoc-phan>.md` (và `00-hub-<track>.md` nếu có thay đổi tiến độ cấp giai đoạn)**.
-- Khi lên lịch học (`docs/lich-hoc-tuan-X.md`) cho một Track chuyên sâu, Agent **bắt buộc quét Bảng `backlog-*` và Lộ trình Chuyên sâu trong các trang `00-index-<hoc-phan>.md` cùng `docs/roadmap.md`** để lôi các chủ đề chuyên sâu tương ứng vào buổi học thực chiến.
+- Khi lên lịch học (`docs/lich-hoc-tuan-X.md` hoặc `docs/lich-hoc-track-T-tuan-W.md`), Agent **bắt buộc tuân thủ Triết lý Thực thi 4 Trụ cột (§12.11)**: mỗi file lịch tuần chỉ phục vụ đúng **1 Học phần duy nhất** (chuẩn 5 buổi, tự động tách `2 tuần = 10 buổi` nếu mật độ Backlog dày, ngoại lệ `< 5` buổi khi đóng sổ phần khuyết), và đi dọc trọn vẹn từng Track sau khi hoàn tất Cụm `Core Trunk` phụ thuộc trực tiếp của Track đó — quét đầy đủ `Bảng 2 (backlog-*)` trong `00-index-<hoc-phan>.md` cùng `docs/roadmap.md` để hòa tan các mục chuyên sâu cùng chủ đề vào đúng buổi học thực tế.
 
 ---
 
@@ -195,7 +195,7 @@ Chạy **trước** khi ingest. Chỉ chuẩn hóa + kiểm chứng, KHÔNG tạ
    - Nếu phát hiện sai sót nghiêm trọng về bản chất sự thật → **DỪNG (`BLOCKED`), báo người dùng xác nhận trước khi ingest**.
 4. **Xử lý mục UNVERIFIED/GAP, Kiểm định Độ sâu 4 Bước (Auto-Enrich) & Chống Flashcards "mồ côi":**
    - Nếu có items trong `UNVERIFIED/GAP` → tra cứu xác minh, cập nhật vào bài và xóa mục GAP.
-   - **Kiểm định Độ sâu Tự động (4-Step Pedagogical Audit):** Quét toàn bộ các khái niệm/nguyên lý cốt lõi (nằm trong trần độ sâu của buổi học). Mỗi khái niệm bắt buộc phải có đủ 4 yếu tố: *(1) Định nghĩa & Ẩn dụ đời thường, (2) Vì sao tồn tại / Giải quyết bài toán gì, (3) Cơ chế / Quy trình hoạt động từng bước chi tiết (không chấp nhận tóm tắt lướt 1–2 câu kiểu hộp đen), và (4) Ví dụ thực tế (Case Study / Tình huống / Công thức / Code) hoặc Sơ đồ Mermaid minh họa*. Nếu mục nào bị NotebookLM tóm tắt quá sơ sài, Agent **tự động bồi đắp (Auto-Enrich)** đầy đủ vào cả thân bài `raw/`, `Bộ Flashcards Tổng hợp` trong `raw/` và các trang `wiki/`.
+   - **Kiểm định Độ sâu Tự động (4-Step Pedagogical Audit) & Trục Đánh đổi Cốt lõi:** Quét toàn bộ các khái niệm/nguyên lý cốt lõi (nằm trong trần độ sâu của buổi học). Mỗi khái niệm bắt buộc phải có đủ 4 yếu tố: *(1) Định nghĩa & Ẩn dụ đời thường, (2) Vì sao tồn tại / Giải quyết bài toán gì, (3) Cơ chế / Quy trình hoạt động từng bước chi tiết (không chấp nhận tóm tắt lướt 1–2 câu kiểu hộp đen), và (4) Ví dụ thực tế (Case Study / Tình huống / Công thức / Code) hoặc Sơ đồ Mermaid minh họa*. Mọi thuật ngữ/danh từ chuyên ngành bên lề xuất hiện lần đầu phải được giải nghĩa nhanh 1 câu (`Zero-Tab Glossary`) để người đọc không cần mở tab tra cứu. Khi giải thích hoặc định hướng lựa chọn công nghệ/phương pháp/giải pháp, bắt buộc áp dụng đầy đủ mô hình **"Trục Đánh đổi Cốt lõi" (First-Principle Trade-off Framework)** kèm **`🧪 Minh họa Thực tế`** (§12.10). Nếu mục nào bị NotebookLM tóm tắt quá sơ sài hoặc chỉ đưa mẹo thuộc lòng theo Use-case, Agent **tự động bồi đắp (Auto-Enrich)** đầy đủ vào cả thân bài `raw/`, `Bộ Flashcards Tổng hợp` trong `raw/` và các trang `wiki/`.
    - **Kiểm tra & Đồng bộ 2 chiều Flashcards (Level 1 & Level 2):**
      - Chiều `Flashcards ➔ Thân bài`: Nếu có bất kỳ câu hỏi Q&A nào ở cuối file `raw/` mà phần thân bài bên trên chưa có lý thuyết giải thích đầy đủ, bắt buộc bổ sung lý thuyết đó vào thân bài `raw/` và `wiki/`.
      - Chiều `Thân bài ➔ Flashcards`: Khi Agent bồi đắp thêm cơ chế/ví dụ mới hoặc vá lỗ hổng kiến thức ở thân bài, bắt buộc **bổ sung/cập nhật ngay thẻ Flashcard Q&A tương ứng** vào mục `## 🃏 BỘ FLASHCARDS TỔNG HỢP` của file `raw/`.
@@ -215,7 +215,7 @@ Bất cứ khi nào **import một file `raw/` mới** HOẶC khi **người dù
 2. **Điểm 2 — Cập nhật `## 🃏 BỘ FLASHCARDS TỔNG HỢP` trong `raw/`:**
    - Tự động bổ sung hoặc nâng cấp các câu hỏi Q&A (`🌱 Foundation` & `💡 Practical`, cùng `👑 Expert` nếu có) khớp 100% với phần lý thuyết vừa import hoặc vừa vá thêm.
 3. **Điểm 3 — Tạo/Cập nhật các trang `wiki/` Mới & Đồng bộ ngược các trang `wiki/`, `raw/` Cũ liên quan:**
-   - Tạo hoặc cập nhật `source-<slug>.md`, `concept-<slug>.md`, `compare-<slug>.md`, `backlog-<slug>.md` trong `wiki/<track>/<hoc-phan>/` (kèm dòng Breadcrumb ở đầu bài; luôn escape `\|` cho các wikilink có alias nằm bên trong bảng Markdown).
+   - Tạo hoặc cập nhật `source-<slug>.md`, `concept-<slug>.md`, `compare-<slug>.md` (tuân thủ **First-Principle Trade-off Framework** §12.10), `backlog-<slug>.md` (trích xuất đầy đủ cả các mục Backlog mặc định từ lịch học lẫn các mục `[Đề xuất bổ sung]` từ NotebookLM kèm Track đích & lý do) trong `wiki/<track>/<hoc-phan>/` (kèm dòng Breadcrumb ở đầu bài; luôn escape `\|` cho các wikilink có alias nằm bên trong bảng Markdown).
    - Quét các trang `wiki/` và `raw/` của những bài học trước đó có liên quan để gắn liên kết chéo 2 chiều và cập nhật đồng bộ nếu có kiến thức mở rộng/bổ trợ.
 4. **Điểm 4 — Đồng bộ Bảng Danh mục `00-index-<hoc-phan>.md` và Stage Hub `00-hub-<track>.md`:**
    - Cập nhật cột *Tóm tắt Nội dung Trọng tâm* ở **Bảng 1 (`concept/compare`)**, **Bảng 2 (`backlog`)**, **Bảng 3 (`source`)** và đánh dấu `[x]` tiến độ trong mục **Full Lộ trình Kiến thức** tại `00-index-<hoc-phan>.md` (cùng số liệu tiến độ tại `00-hub-<track>.md` và `00-master-hub.md`).
@@ -227,7 +227,7 @@ Bất cứ khi nào **import một file `raw/` mới** HOẶC khi **người dù
 
 ## 8. Quy trình Tra cứu & Hỏi đáp (`/query`)
 
-1. Đọc `00-master-hub.md` → `00-index-<hoc-phan>.md` → đọc các trang chi tiết liên quan → trả lời có đính kèm `[[wikilink]]`.
+1. Đọc `00-master-hub.md` → `00-index-<hoc-phan>.md` → đọc các trang chi tiết liên quan → trả lời có đính kèm `[[wikilink]]` (khi giải thích hoặc định hướng lựa chọn công nghệ/phương pháp/giải pháp, bắt buộc tuân thủ **First-Principle Trade-off Framework** §12.10).
 2. Nếu Wiki chưa có thông tin → nói rõ phần nào chưa học, đối chiếu `docs/roadmap.md` và gợi ý nguồn tài liệu.
 3. Nếu câu trả lời tổng hợp nhiều mảng kiến thức đáng giá → đề nghị lưu thành trang `synthesis-<slug>.md`.
 
@@ -269,7 +269,7 @@ Khi chuẩn hóa raw files, áp dụng đầy đủ 4 nhóm quy tắc:
 
 ---
 
-## 12. 10 Quy tắc Cứng (Golden Rules)
+## 12. 12 Quy tắc Cứng (Golden Rules)
 
 1. **Đồng bộ 2 chiều với `raw/` (Full Cascade Sync):** Không tự ý xóa file trong `raw/`. Mỗi khi import `raw/` mới hoặc khi vá/bồi đắp kiến thức trong `wiki/`, Agent **bắt buộc cập nhật đồng bộ cả phần thân bài lẫn `## 🃏 BỘ FLASHCARDS TỔNG HỢP` trong file `raw/` tương ứng** (cùng `00-index-*`, `00-hub-*` và `docs/lich-hoc-tuan-X.md`) theo đúng Chuỗi Đồng bộ Dây chuyền 5 Điểm (§7).
 2. **Không xóa trang `wiki/`** khi chưa hỏi ý kiến người dùng.
@@ -282,4 +282,17 @@ Khi chuẩn hóa raw files, áp dụng đầy đủ 4 nhóm quy tắc:
 9. **Giới hạn Ký tự Cứng của NotebookLM (`Configure Chat <= 10.000` chars) & Xác minh Đa Nguồn:**
    - Nội dung `docs/notebooklm-system-prompt.md` (từ `# SYSTEM INSTRUCTION` trở xuống) bắt buộc **$\le 8.350$ ký tự** và mỗi khối `Lesson Scope` trong `docs/lich-hoc-*.md` bắt buộc **$\le 1.400$ ký tự**, để khi Antigravity tự động ghép cả hai vào **Configure Chat** (`chat_configure`) luôn nằm gọn dưới trần `10.000` ký tự của NotebookLM.
    - Mọi nguồn tài liệu trong `docs/lich-hoc-*.md` (gồm URL/YouTube trả HTTP `200 OK`, file nội bộ trong `sources/` thuộc 43 định dạng hỗ trợ, Google Drive hoặc Text) phải được xác minh bằng `.agents/plugins/notebooklm-study/scripts/study_helper.py check-week` trước khi bàn giao.
-10. **Tôn trọng Người học:** Nếu người dùng muốn điều chỉnh nhịp độ hay phong cách học, cập nhật ngay vào file này.
+10. **Nguyên tắc Giảng dạy & Đào tạo Tư duy (Core Pedagogical Rule):** Khi giải thích hoặc định hướng tư duy lựa chọn công nghệ/phương pháp/giải pháp cho học viên, **BẮT BUỘC** tuân thủ mô hình **"Trục Đánh đổi Cốt lõi" (First-Principle Trade-off Framework)** và **Zero-Tab Inline Glossary** (mọi thuật ngữ/danh từ chuyên ngành bên lề xuất hiện lần đầu phải được giải nghĩa nhanh 1 câu để người đọc không phải tra cứu ngoài):
+    1. **KHÔNG** đưa ra lời khuyên dạng thuộc lòng theo Use-case *(Ví dụ: "Gặp tình huống X luôn dùng A, gặp Y luôn dùng B")*.
+    2. **LUÔN BÓC TÁCH** bài toán về 2 Trục Căng thẳng: `[Giá trị / Nhu cầu Trải nghiệm]` VS `[Giới hạn / Chi phí Tài nguyên]`.
+    3. **LUÔN CUNG CẤP:**
+       - **1 Quy tắc Bỏ túi (The Golden Rule)** gói gọn bản chất trong 1 câu.
+       - **1 Bộ lọc 2 Câu hỏi Quyết định (Decision Tree)** để học viên tự suy luận.
+       - **1 Bảng Ma trận Đánh đổi (Trade-off Matrix)** minh họa "Được gì - Mất gì".
+    4. **LUÔN KÈM `🧪 Minh họa Thực tế` ngay sau Ma trận:** Đối chiếu 2 phương án cụ thể (`Cách A` vs `Cách B`: Code / Công thức / Phác đồ / Án lệ / Case Study) hoặc kết quả thực thi / số liệu đối chiếu (chỉ dùng số liệu từ nguồn hoặc ghi rõ *(số liệu minh họa)*, nghiêm cấm bịa benchmark).
+11. **Triết lý Thực thi Roadmap & Lập lịch Tuần (4 Trụ cột):**
+    1. **Đi Dọc Theo Cụm Phụ Thuộc (`Prerequisite Cluster → Vertical Track Mastery`):** Không ép cứng toàn bộ Core Trunk vào một số tuần cố định và không trộn ngang nhiều Track. Mỗi Track khai báo **Cụm `Core Trunk` Phụ Thuộc Trực Tiếp**; hoàn tất các học phần nền còn thiếu trong cụm đó rồi đi **DỌC 100% trọn vẹn Track** (`🌱 → 💡 → 👑` + trả sạch `🎒 Backlog`) trước khi sang Track kế tiếp.
+    2. **Đơn Học phần & Chuẩn Hóa Bội Số 5 Buổi:** `1 file lịch tuần = Đúng 1 Học phần duy nhất`. Mọi học phần mới đều chia độ sâu khớp chuẩn bội số 5 buổi (`5` hoặc `10` buổi), cấm ghép tạp nhiều lĩnh vực vào chung một tuần.
+    3. **Hòa Tan Backlog Cùng Chủ Đề & Giãn Nở Đàn Hồi (`5 → 10` buổi):** Ghép `🎒 Deep-Dive Backlog` (mặc định và `[Đề xuất bổ sung]`) vào đúng Đầu mục cùng chủ đề ở Track; nếu mật độ vượt ngưỡng 3–4 ý sâu/buổi hoặc chạm trần `1.400` ký tự `Lesson Scope`, tự động tách Đầu mục đó thành **2 tuần (`10 buổi`: Part 1 & Part 2)**.
+    4. **Ngoại lệ "Đóng Sổ Phần Khuyết" (`< 5` buổi):** Riêng học phần bị khuyết do người học đã vững sẵn từ trước (`Baseline`) hoặc học dở từ lịch cũ được phép lập **1 lịch ngắn đúng số buổi còn thiếu (`< 5` buổi, vẫn thuần 1 học phần)** để đóng sổ gọn không bôi loãng, rồi quay lại nhịp 5 buổi chuẩn.
+12. **Tôn trọng Người học:** Nếu người dùng muốn điều chỉnh nhịp độ hay phong cách học, cập nhật ngay vào file này.

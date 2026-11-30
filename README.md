@@ -65,11 +65,11 @@ Repo đã đóng gói sẵn **Workspace Plugin** tại [`.agents/plugins/noteboo
 
 ## ⚡ Quy trình Học Hàng ngày (Gõ Tối thiểu — Đa Nguồn)
 
-### Bước 1: Tạo Lịch học Tuần mới (5 ngày/tuần)
+### Bước 1: Tạo Lịch học Tuần mới (Đơn học phần — Chuẩn bội số 5 buổi)
 Khi bước sang tuần mới, nhắn trong Antigravity:
 > *"Tạo lịch học tuần 2 từ roadmap"*
 
-Skill **`weekly-study-plan`** tự đọc `docs/roadmap.md`, quét bảng `backlog-*` trong `wiki/`, soạn đủ 5 ngày (mỗi khối `Lesson Scope ≤ 1.400` ký tự) và xác minh toàn bộ nguồn (URL `200 OK`, file nội bộ trong `sources/`, Google Drive, Text).
+Skill **`weekly-study-plan`** tự đọc `docs/roadmap.md`, kiểm tra Cụm `Core Trunk` phụ thuộc của Track mục tiêu, quét bảng `backlog-*` trong `wiki/`, soạn lịch thuần **1 Học phần duy nhất** theo chuẩn bội số 5 buổi (`5` buổi, tách `2 tuần = 10` buổi nếu Backlog dày, hoặc `< 5` buổi theo ngoại lệ đóng sổ phần khuyết), mỗi khối `Lesson Scope ≤ 1.400` ký tự và xác minh toàn bộ nguồn (URL `200 OK`, file nội bộ trong `sources/`, Google Drive, Text).
 
 > **Mẹo dùng tài liệu cá nhân (PDF, DOCX, PPTX, EPUB, Audio, Ảnh):** Chỉ cần thả file vào thư mục `sources/` (đã được `.gitignore` để không đẩy file nặng lên Git) rồi trỏ đường dẫn trong lịch học (ví dụ `[Chương 1](sources/giao-trinh.pdf)`).
 
@@ -189,7 +189,7 @@ Nếu bạn dùng AI Agent khác ngoài Antigravity, chỉ cần thêm khối MC
 |---|---|---|---|---|
 | **Connect** | **`notebooklm-connect`** | [`SKILL.md`](.agents/plugins/notebooklm-study/skills/notebooklm-connect/SKILL.md) | `"/notebooklm-connect"`, `"kết nối notebooklm"`, `"cập nhật cookie"` | Cài đặt & chẩn đoán MCP NotebookLM đa nền tảng (Windows/macOS/Linux `uv`, Android `proot-distro` Debian + shim `uvx` hoặc `remote` HTTP bridge); nhập/làm mới Cookie (`auth.json` hoặc header `Cookie:` từ `batchexecute`) chuẩn `chmod 600` & tự xóa file tạm mà không sửa `mcp_config.json` trong Git. |
 | **0** | **`study-init`** | [`SKILL.md`](.agents/plugins/notebooklm-study/skills/study-init/SKILL.md) | `"/init"`, `"kiểm tra kết nối"`, `"cập nhật roadmap theo JD mới"` | Chạy **Health Check MCP/NotebookLM** đa nền tảng (`uv`/`uvx` hoặc Android `proot`/remote shim, kiểm tra độ dài prompt `≤ 8.350` chars, gọi `notebooklm-connect` nếu thiếu kết nối); nếu vault Clean Slate thì phỏng vấn thích ứng 2–3 lượt, neo phạm vi theo **JD thực tế / Đề cương / Deep Search (4 chế độ)**, chốt duyệt Blueprint rồi dựng toàn bộ Roadmap, Hub và Tuần 1; hỗ trợ Re-Benchmark không phá hủy trên vault đã khởi tạo. |
-| **1** | **`weekly-study-plan`** | [`SKILL.md`](.agents/plugins/notebooklm-study/skills/weekly-study-plan/SKILL.md) | `"Tạo lịch học tuần X"` | Đọc `docs/roadmap.md`, quét bảng `backlog-*` trong `wiki/`, soạn lịch **5 ngày/tuần** (mỗi `Lesson Scope ≤ 1.400` chars) và xác minh toàn bộ nguồn (`url` `200 OK`, file trong `sources/`, `drive`, `text`) qua `study_helper.py check-week`. |
+| **1** | **`weekly-study-plan`** | [`SKILL.md`](.agents/plugins/notebooklm-study/skills/weekly-study-plan/SKILL.md) | `"Tạo lịch học tuần X"` | Đọc `docs/roadmap.md`, kiểm tra Cụm `Core Trunk` phụ thuộc & quét bảng `backlog-*` trong `wiki/`, soạn lịch **thuần 1 Học phần** (chuẩn 5 hoặc 10 buổi, ngoại lệ `< 5` buổi khi đóng sổ phần khuyết, mỗi `Lesson Scope ≤ 1.400` chars) và xác minh toàn bộ nguồn (`url` `200 OK`, file trong `sources/`, `drive`, `text`) qua `study_helper.py check-week`. |
 | **2** | **`study-day-init`** | [`SKILL.md`](.agents/plugins/notebooklm-study/skills/study-day-init/SKILL.md) | `"Tạo bài W1D1"`, `"Tạo bài Track 1 W1D1"` | Kiểm tra nguồn hợp lệ → `notebook_create` → `source_add(wait=False)` cho đủ 4 loại nguồn (`url`/YouTube, `file` 43 định dạng, `drive`, `text`) → ghép `docs/notebooklm-system-prompt.md` + `Lesson Scope` vào `chat_configure` → **tự chạy `/outline`** → lưu trạng thái active notebook + in dàn bài & link. |
 | **3** | **`study-session-and-sync`** | [`SKILL.md`](.agents/plugins/notebooklm-study/skills/study-session-and-sync/SKILL.md) | `"/teach"`, `"tiếp"`, `"kết bài"`, `"đồng bộ W1D1"` | Học tương tác `/teach`, trả lời câu hỏi, `/flash-1`, `/flash-2` trực tiếp trong Antigravity qua MCP (hiển thị nguyên văn, tự đồng bộ lên Web/Mobile); gõ **`kết bài`** tự chạy nối tiếp `/flash-1` → `/flash-2` → `/export` → `raw/` → `/pre-ingest` → `/ingest` (5-point sync) → `/lint`; gõ **`đồng bộ`** kéo `/export` từ buổi học trên Mobile/Web về Wiki. |
 
@@ -212,7 +212,7 @@ Nếu bạn dùng AI Agent khác ngoài Antigravity, chỉ cần thêm khối MC
 | `/notebooklm-connect` hoặc `"Cập nhật cookie"` | Cài đặt/khắc phục nhanh kết nối MCP NotebookLM trên PC & Android (`proot-distro` Debian / `remote` HTTP) và nạp `auth.json` / header `Cookie:` an toàn. |
 | `/init` hoặc `"Kiểm tra kết nối"` | Chạy **Health Check MCP/NotebookLM** đa nền tảng; nếu vault đang sạch thì phỏng vấn thích ứng 2–3 lượt, neo chuẩn theo **JD / Đề cương / Deep Search (4 chế độ)**, trình bày Blueprint duyệt rồi dựng toàn bộ Roadmap, Hub và Tuần 1. |
 | `"Cập nhật Roadmap theo JD mới"` | Chạy **Re-Benchmark không phá hủy** trên vault đã khởi tạo (đối chiếu JD/chuẩn mới, trình bày Diff đề xuất để duyệt — không xóa `wiki/` đã học). |
-| `"Tạo lịch học tuần X"` | Quét `docs/roadmap.md` & `backlog-*` trong `wiki/` để soạn lịch 5 ngày kèm kiểm chứng đa nguồn. |
+| `"Tạo lịch học tuần X"` | Quét `docs/roadmap.md`, Cụm phụ thuộc & `backlog-*` trong `wiki/` để soạn lịch thuần 1 Học phần kèm kiểm chứng đa nguồn. |
 | `"Tạo bài W1D1"` | Tự động tạo notebook, nạp đủ nguồn (`url`/`file`/`drive`/`text`), ghép `Configure Chat` và chạy sẵn `/outline`. |
 | `/teach` ➔ trả lời ➔ `tiếp` | Học tương tác trực tiếp trong Antigravity qua MCP (tự đồng bộ lên lịch sử NotebookLM Web/Mobile). |
 | `"kết bài"` | Tự chạy nối tiếp `/flash-1` ➔ `/flash-2` ➔ `/export` ➔ lưu `raw/` ➔ `/pre-ingest` ➔ `/ingest` ➔ `/lint`. |

@@ -85,6 +85,7 @@ Read [CLAUDE.md](../../../../../CLAUDE.md) §0 and run an **adaptive 2–3 round
   - *If Academic / Textbook / Project branch:* Core textbook/curriculum or concrete project deliverable & deadline. If Mode 1 or 3, collect the TOC/spec.
   - *Common to ALL branches:*
     - **Nền tảng ĐÃ vững (Baseline / Skip list):** Which fundamentals or skills the user already masters well (so we condense or skip them instead of re-teaching basics).
+    - **Track / Chuyên đề ưu tiên Master đầu tiên:** When the domain has multiple specialized Tracks, which Track the user wants to master first (so the roadmap maps its direct Prerequisite Core Trunk cluster before executing that Track vertically).
     - **Quỹ thời gian học:** Hours/day or sessions/week (default assumption: 5 study days/week).
 
 - **Round 3 — Study Sources & Pedagogical Style (2 quick confirmation questions):**
@@ -114,11 +115,11 @@ Execute strictly according to the selected mode:
 
 **Do NOT modify `CLAUDE.md`, `roadmap.md`, `wiki/`, or `lich-hoc-tuan-1.md` yet.** Present a crisp **Scope Blueprint Proposal** containing:
 1. **Tóm tắt Chuẩn đầu ra (Ground-Truth Summary):** Sources analyzed (Modes 1–3) + Top Must-have skills with weights (`JD %` / priority), or explicit scope assumptions (Mode 4).
-2. **Phân tách 3 nhóm rõ ràng:**
-   - `🌱 CORE-TRUNK` (3–6 foundational modules, ceiling at `🌱 Foundation` + `💡 Practical`, estimated hours).
-   - `🚀 TRACK-DEEP-DIVE` (Track 1 → Track N for `👑 Expert` & resolving `🎒 Deep-Dive Backlog`).
-   - `⏭️ Đã vững / Rút gọn` (skipped or fast-tracked items based on user's Baseline).
-3. **Cấu hình Vault & Trọng tâm Tuần 1:** Proposed 3 depth labels (`🌱 / 💡 / 👑`), practical example format, and Week 1 focus.
+2. **Phân tách 3 nhóm & Ánh xạ Cụm Phụ Thuộc rõ ràng:**
+   - `🌱 CORE-TRUNK` (3–6 foundational modules, ceiling at `🌱 Foundation` + `💡 Practical`, each new module sized as a multiple of 5 days (`5` or `10` days), and explicitly mapped to each Track's **Direct Prerequisite Cluster (`Cụm Core Trunk Phụ Thuộc Trực Tiếp`)**).
+   - `🚀 TRACK-DEEP-DIVE` (Track 1 → Track N ordered vertically: execute each Track 100% end-to-end from `🌱 → 💡 → 👑` and resolve its `🎒 Deep-Dive Backlog` before moving to the next Track).
+   - `⏭️ Đã vững / Rút gọn` (skipped modules or `< 5`-day **Short Closure** partial modules based on user's Baseline).
+3. **Cấu hình Vault & Trọng tâm Tuần 1:** Proposed 3 depth labels (`🌱 / 💡 / 👑`), practical example format, and Week 1 focus (the first Core Trunk module in Track #1's Prerequisite Cluster — strictly 1 module, 5 days or Short Closure `< 5` days).
 
 Ask the user to reply **"Duyệt"** (or request tweaks such as *"Bỏ Track 4, đưa X vào Core Trunk"*). Iterate until approved.
 
@@ -129,11 +130,11 @@ Ask the user to reply **"Duyệt"** (or request tweaks such as *"Bỏ Track 4, �
    - If **Mode 4** was used: do NOT create an empty benchmark file; write scope assumptions inline at the top of `docs/roadmap.md`.
 2. **Update `CLAUDE.md` §2:** Fill domain, goal, ground-truth mode, 3 depth tiers, practical example format, and switch status to `ĐÃ KHỞI TẠO`.
 3. **Personalize `docs/notebooklm-system-prompt.md`:** Update Mentor persona, 3 depth labels (`🌱 / 💡 / 👑`), and example format; **verify `<= 8,350` chars** from `# SYSTEM INSTRUCTION` via `python .agents/plugins/notebooklm-study/scripts/study_helper.py check-prompt`.
-4. **Generate `docs/roadmap.md`:** Build the complete roadmap (`🌱 CORE-TRUNK` + `🚀 TRACK-DEEP-DIVE` + `🎒 Deep-Dive Backlog` mapping), referencing `[scope-benchmark.md](./scope-benchmark.md)` at the top when Modes 1–3 were used.
+4. **Generate `docs/roadmap.md`:** Build the complete roadmap following the **4-Pillar Philosophy** (`CLAUDE.md` §12.11): declare each Track's Direct Prerequisite Core Trunk Cluster, size every new module/sub-module in multiples of 5 days (`5` or `10` days), and define a sequential **Vertical Mastery Execution Plan** per Track instead of cross-track interleaving. Reference `[scope-benchmark.md](./scope-benchmark.md)` at the top when Modes 1–3 were used.
 5. **Initialize 4-Tier `wiki/` Structure:**
    - Update `wiki/00-master-hub.md` to match `docs/roadmap.md` (Curriculum Scope only — never put `Tuần X / Ngày Y` inside `wiki/`).
    - Create `wiki/00-core-trunk/00-hub-core-trunk.md` and module subfolders with `00-index-<hoc-phan>.md` (3 empty catalog tables + Full Curriculum Scope).
-6. **Generate Week 1 (`docs/lich-hoc-tuan-1.md`, 5 days):** Activate `weekly-study-plan` logic and validate every source (`url`, `file`, `drive`, `text`) + `Lesson Scope <= 1,400` chars with `study_helper.py check-week docs/lich-hoc-tuan-1.md`.
+6. **Generate Week 1 (`docs/lich-hoc-tuan-1.md`):** Activate `weekly-study-plan` logic for the first Core Trunk module in Track #1's Prerequisite Cluster (strictly 1 single module, 5 days or `< 5` days if Baseline-reduced) and validate every source (`url`, `file`, `drive`, `text`) + `Lesson Scope <= 1,400` chars with `study_helper.py check-week docs/lich-hoc-tuan-1.md`.
 7. **Hand-off:** Present the ready-to-study summary and invite the user to start Day 1 with *"Tạo bài W1D1"* (and note they can switch to Fast tier `Gemini 3.8 Flash (Low / Medium)` for day-init + `/teach`).
 
 ---

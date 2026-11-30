@@ -14,7 +14,7 @@
 | **Trần độ sâu** | `🌱 Foundation` + `💡 Practical` (Nắm vững bản chất & vận dụng thực tế) | Mở khóa đủ 3 tầng `🌱 Foundation → 💡 Practical → 👑 Expert` |
 | **Mục tiêu** | Hiểu đúng nguyên lý cốt lõi để áp dụng ngay vào thực tế, tránh các lỗi phổ biến | Nắm vững cơ chế chuyên sâu, phân tích đa chiều, đánh đổi chiến lược & trả nợ Backlog |
 | **Nguồn tài liệu** | **2–4 nguồn chuẩn mực nhất** (URL chính thống, YouTube, file PDF/DOCX/PPTX/Audio trong `sources/`, Google Drive hoặc Text — KHÔNG nạp tràn lan gây nhiễu) | Giáo trình chuẩn + Bài báo nghiên cứu / Chuyên khảo + Case Study phức tạp + Deep Search |
-| **Kiến thức nâng cao** | Khai báo đầy đủ trong mục `🎒 DEEP-DIVE BACKLOG` ngay bên trong block `Lesson Scope` để NotebookLM xuất ra ở cuối `/outline` và `/export` | Lôi các mục từ `🎒 Deep-Dive Backlog` của Core Trunk ra học gắn với bài toán thực tế |
+| **Kiến thức nâng cao** | Khai báo danh sách **mặc định** trong `🎒 DEEP-DIVE BACKLOG` ngay bên trong `Lesson Scope` (giữ 100%; NotebookLM được phép đề xuất bổ sung tối đa 2–3 mục `[Đề xuất bổ sung]` từ nguồn ở `/outline` & `/export`) | Lôi các mục từ `🎒 Deep-Dive Backlog` của Core Trunk ra học gắn với bài toán thực tế |
 
 ---
 
@@ -36,7 +36,7 @@ Nền tảng học viên: [Ghi chú trình độ hiện tại & loại ví dụ 
 2. [Khái niệm cốt lõi 2 — 💡 Practical]: [Mô tả tình huống vận dụng thực tế / quy trình thực hiện]
 3. [Khái niệm cốt lõi 3 — 💡 Pitfalls]: [Mô tả sai lầm thường gặp và cách phòng tránh]
 
-🎒 DEEP-DIVE BACKLOG (KHÔNG GIẢNG HÔM NAY — BẮT BUỘC XUẤT RA Ở CUỐI /OUTLINE & /EXPORT):
+🎒 DEEP-DIVE BACKLOG MẶC ĐỊNH (GIỮ 100% — NOTEBOOKLM CÓ THỂ ĐỀ XUẤT BỔ SUNG TỐI ĐA 2–3 MỤC Ở /OUTLINE & /EXPORT):
 - [Chủ đề chuyên sâu 1]: [Mô tả 1 câu vì sao hoãn lại] → Track đích: [Track X — Tên chuyên đề]
 - [Chủ đề chuyên sâu 2]: [Mô tả 1 câu vì sao hoãn lại] → Track đích: [Track Y — Tên chuyên đề]
 \```

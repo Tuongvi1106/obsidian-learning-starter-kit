@@ -109,8 +109,10 @@ flowchart TD
 ## Giai đoạn 2: `🚀 TRACK-DEEP-DIVE` (Chuyên đề Nâng cao & Trả nợ Backlog)
 
 > **Mở khóa đủ 3 tầng:** `🌱 Foundation` ➔ `💡 Practical` ➔ `👑 Expert (Kiến trúc, Tối ưu & Đánh đổi Chiến lược)`.
+> **Nguyên tắc Thực thi 4 Trụ cột:** Hoàn tất **Cụm `Core Trunk` Phụ Thuộc Trực Tiếp** trước khi đi dọc dứt điểm 100% từng Track; mỗi học phần chuẩn hóa theo bội số **5 buổi** (tự động tách `2 tuần = 10 buổi` nếu gánh Backlog dày).
 
 ### Track 1: Modern Web Automation với Playwright (TypeScript/JavaScript)
+- **🔗 Cụm Core Trunk Phụ Thuộc Trực Tiếp:** `Module 01` (Test Design), `Module 02` (Test Case & Bug Flow), `Module 04` (HTTP/REST nền tảng cho Network Mocking & Intercept API), `Module 05` (OOP, DOM, Locators & POM).
 - Cài đặt dự án Playwright, cấu hình `playwright.config.ts`, cơ chế Auto-waiting và isolation context.
 - Thực hành xây dựng POM framework hoàn chỉnh: BasePage, Component Objects, Fixtures, Test hooks.
 - Xử lý các tình huống phức tạp: Iframe, Shadow DOM, Drag & Drop, File Upload/Download, Multiple Tabs/Windows.
@@ -118,6 +120,7 @@ flowchart TD
 - Parallel execution, Trace Viewer, Video/Screenshot on failure và xuất báo cáo Allure Report.
 
 ### Track 2: Enterprise Automation với Java + Selenium WebDriver 4 & TestNG/Cucumber
+- **🔗 Cụm Core Trunk Phụ Thuộc Trực Tiếp:** `Module 01` (Test Design & nền tảng kiểm thử hộp trắng), `Module 02` (Test Case & Acceptance Criteria cho BDD Gherkin), `Module 05` (OOP Java, Locators, Explicit/Fluent Wait & POM).
 - Cấu hình dự án với Maven / Gradle, cài đặt Selenium 4 và các Browser Drivers.
 - TestNG framework: Annotations (`@Test`, `@BeforeMethod`, `@DataProvider`), Assertions, Groups, Parallel test execution.
 - Triển khai kiến trúc Clean POM, tách biệt Data Provider (Excel/JSON) và ExtentReports/Allure.
@@ -125,6 +128,7 @@ flowchart TD
 - Xử lý White-box test techniques và tương tác nâng cao với Actions Class, JavaScriptExecutor.
 
 ### Track 3: API Automation Framework Chuyên sâu (RestAssured & Playwright API)
+- **🔗 Cụm Core Trunk Phụ Thuộc Trực Tiếp:** `Module 01` (EP/BVA cho Payload), `Module 03` (SQL & Data Integrity nền tảng cho Database Verification), `Module 04` (RESTful API, Auth & Postman), `Module 05` (OOP & Tư duy lập trình Framework).
 - Thiết kế Framework kiểm thử API độc lập bằng RestAssured (Java) hoặc Playwright Request Context (TypeScript).
 - Serialization & Deserialization: Ánh xạ POJO / TypeScript Interfaces với JSON payload qua Jackson / Gson.
 - Tự động hóa kiểm tra Schema (JSON Schema Validation) và xác thực OAuth2 / SSO phức tạp.
@@ -132,6 +136,7 @@ flowchart TD
 - NoSQL Database verification (MongoDB / Redis) trong quy trình test API.
 
 ### Track 4: CI/CD Pipeline & Test Operations (GitHub Actions & Jenkins)
+- **🔗 Cụm Core Trunk Phụ Thuộc Trực Tiếp:** `Module 01` (STLC & Risk-based Testing nền tảng), `Module 02` (Test Plan, Entry/Exit Criteria & Reporting), `Module 04` (Newman CLI), `Module 05` (Nền tảng Automation để tích hợp chạy tự động trên Pipeline).
 - Git Flow cho QA team: Branching strategy, Pull Request review cho test code, merge conflicts.
 - Xây dựng GitHub Actions Workflow tự động chạy test khi có commit/pull request mới.
 - Cấu hình Jenkins Pipeline: Trigger test định kỳ (Cron / Nightly build), tích hợp Docker container chạy test headless.
@@ -139,6 +144,7 @@ flowchart TD
 - Quản lý chiến lược Risk-based testing và tối ưu hóa thời gian chạy Regression Test.
 
 ### Track 5: Mobile Testing (Appium) & Performance Testing Căn bản (Apache JMeter)
+- **🔗 Cụm Core Trunk Phụ Thuộc Trực Tiếp:** `Module 01` (Functional vs Non-functional Testing), `Module 02` (Test Scenario & Device Matrix), `Module 04` (HTTP Request/Response cho JMeter Sampler), `Module 05` (Locators & Automation căn bản cho Appium).
 - Tổng quan kiểm thử Mobile: Native app, Hybrid app, Mobile Web, ma trận phân mảnh thiết bị.
 - Căn bản về Appium: Appium Server, Desired Capabilities, kết nối thiết bị thật (Android/iOS) và Emulator/Simulator.
 - Căn bản về Performance Testing: Throughput, Response Time, Concurrent Users, Latency.
